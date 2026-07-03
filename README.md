@@ -139,4 +139,3 @@ Format: see `docs/weekly-reports/template.md`
 
 ---
 
-*Realistic success probability: 50–60% for top-venue publication. We document failures as rigorously as successes.*
