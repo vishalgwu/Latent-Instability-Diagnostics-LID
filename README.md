@@ -1,9 +1,7 @@
 # Latent Instability Diagnostics (LID)
 ### Pre-Generation Hallucination Detection in Large Language Models
 
-**Institution:** MIT  
-**Target Venue:** Google DeepMind | NeurIPS / ICLR 2026  
-**Status:** Week 1 — Environment Setup & Theory Grounding  
+
 
 ---
 
