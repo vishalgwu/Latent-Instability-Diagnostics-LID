@@ -1,7 +1,7 @@
 # Latent Instability Diagnostics (LID)
 ### Pre-Generation Hallucination Detection in Large Language Models
 
-
+### Independent research project 
 
 ---
 
