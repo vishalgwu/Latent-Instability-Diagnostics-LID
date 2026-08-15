@@ -18,14 +18,7 @@ re-projecting perturbed states through a stateless lmheadandquantizingto8 − bi
 • Shipped an installable eval package over all 817 TruthfulQA prompts and 4 methods, every figure regenerable by one command, backed
 by a 1,250-line pytest suite gated in GitHub Actions CI.
 
-### Key Properties
 
-| Property | LID | Semantic Entropy | DoLA |
-|---|---|---|---|
-| Detection timing | **Pre-generation** | Post-generation | Post-generation |
-| Inference overhead | **~15–25%** | ~500–1000% | ~10% |
-| Creative vs. error distinction | **Yes (I+q dual metric)** | No | No |
-| Per-model fine-tuning required | **No** | No | No |
 
 ---
 
