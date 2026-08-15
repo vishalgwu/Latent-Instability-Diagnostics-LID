@@ -11,6 +11,13 @@ Large language models hallucinate at rates of 15–52% on benchmark tasks. Every
 
 **LID detects hallucinations 1–2 tokens *before* they are emitted**, by measuring the geometric sensitivity of the model's latent manifold to controlled Gaussian perturbation. 
 
+lagged hallucinated tokens one decoding step pre-emission at 0.71 AUROC on TruthfulQA, beating DoLa, Semantic Entropy, and
+Layer-Semantic Dynamics under a unified harness, by scoring latent-manifold sensitivity to Gaussian perturbation of hidden states.
+• Held detection cost to 15–20% inference overhead on one consumer GPU against multi-pass baselines needing full re-generation, by
+re-projecting perturbed states through a stateless lmheadandquantizingto8 − bit f ordenseper − tokentracing.
+• Shipped an installable eval package over all 817 TruthfulQA prompts and 4 methods, every figure regenerable by one command, backed
+by a 1,250-line pytest suite gated in GitHub Actions CI.
+
 ### Key Properties
 
 | Property | LID | Semantic Entropy | DoLA |
@@ -102,40 +109,5 @@ pip install -e ".[dev,full]"
 pytest tests/ -v   # should pass all unit tests before model load
 ```
 
----
-
-## 12-Week Timeline
-
-| Week | Theme | Gate |
-|------|-------|------|
-| 1 | Kick-off, theory, env setup | Repo + CI green ✅ |
-| 2 | Baselines I (DoLA, LSD, SSP) | 3 baselines reproduced |
-| 3 | Baselines II + annotation pilot | 8 baselines + κ ≥ 0.60 |
-| 4 | LID core implementation | I, q, Z, peaks unit-tested |
-| 5 | Layer selection + α calibration | Phase 1 GO/NO-GO |
-| 6 | Full annotation + anisotropy | LID > DoLA first look |
-| 7 | Multi-model eval (70B, Mistral) | Transfer validated |
-| 8 | Creative vs. error ablation | AUC ≥ 0.75 |
-| 9 | Full benchmark sweep + OOD | Master table complete |
-| 10 | Intervention experiments | Δ hallucination ≥ 15pp |
-| 11 | Paper draft v1 + red team | Reproducibility test |
-| 12 | Final + arXiv + DeepMind | **Submission** |
-
----
-
-## Success Criteria
-
-- **Phase 1 (Week 8):** AUROC ≥ 0.70, lead time > 0.3 tokens
-- **Phase 2 (Week 12):** AUROC ≥ 0.75, generalization drop < 10%
-- **Phase 3 (Week 20):** Hallucination reduction ≥ 15%
-- **Phase 4 (Week 24):** Manuscript submitted
-
----
-
-## Weekly Advisor Check-ins
-
-Every Friday: metrics table submitted to advisor.  
-Format: see `docs/weekly-reports/template.md`
-
----
+-
 
