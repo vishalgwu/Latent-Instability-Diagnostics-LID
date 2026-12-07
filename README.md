@@ -9,16 +9,11 @@
 
 Large language models hallucinate at rates of 15–52% on benchmark tasks. Every production-grade detection method today is **post-hoc**: the error is generated first, then caught.
 
-**LID detects hallucinations 1–2 tokens *before* they are emitted**, by measuring the geometric sensitivity of the model's latent manifold to controlled Gaussian perturbation. 
+**LID tests whether hallucinations can be detected 1–2 tokens *before* they are emitted**, by measuring how sensitive the model's latent manifold is to controlled Gaussian perturbation.
 
-lagged hallucinated tokens one decoding step pre-emission at 0.71 AUROC on TruthfulQA, beating DoLa, Semantic Entropy, and
-Layer-Semantic Dynamics under a unified harness, by scoring latent-manifold sensitivity to Gaussian perturbation of hidden states.
-• Held detection cost to 15–20% inference overhead on one consumer GPU against multi-pass baselines needing full re-generation, by
-re-projecting perturbed states through a stateless lmheadandquantizingto8 − bit f ordenseper − tokentracing.
-• Shipped an installable eval package over all 817 TruthfulQA prompts and 4 methods, every figure regenerable by one command, backed
-by a 1,250-line pytest suite gated in GitHub Actions CI.
+## Status
 
-
+**In progress. No LID performance result is reported yet.** The metric code, baseline detectors and unit tests are in place. The first baseline run (Llama-3-8B, 100 TruthfulQA prompts) was invalidated by overly coarse automatic annotation; see [`outputs/READ_week_2.md`](outputs/READ_week_2.md).
 
 ---
 
